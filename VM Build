@@ -11,3 +11,40 @@ I also did not use any of the plugins that were initially offered by ubuntu. How
 
 After configuration and setup is complete I run "sudo apt update && sudo apt upgrade -y" to ensure all applications are up to date and "sudo apt install curl wget git nano htop net-tools -y"
 to gather the necessary net tools to conduct further connection testing. Using ifconfig I was able to identify my IP and then ping it from my local machine with no packet loss. 
+
+After connection was verified and tools were downloaded I began to install docker using this series of commands:
+1. sudo apt update
+
+2.sudo apt install ca-certificates curl -y
+
+3.sudo install -m 0755 -d /etc/apt/keyrings
+
+4. sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+
+5.Set permissions:
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+
+Add the repository:
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+
+3. Install Docker Engine and Compose
+Run:
+sudo apt update
+
+
+Then:
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+
+
+4. Verify installation
+Check Docker:
+sudo docker run hello-world
+
+6.
+
+7.
