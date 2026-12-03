@@ -24,48 +24,30 @@ After connection was verified and tools were downloaded I began to install docke
 5.Set permissions:
 sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-
-Add the repository:
-echo \
+6. echo \
   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
   $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
+7. sudo apt update
 
-3. Install Docker Engine and Compose
-Run:
-sudo apt update
+8. sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 
+Once Docker is installed and the repository is set, do the below actions to verify docker is configured and downloaded successfully!
+1. sudo docker run hello-world
 
-Then:
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+2.docker compose version
 
+In my research I found out that docker requires sudo normally however we can allow our account 
+to execute docker without the sudo command by following the below steps/
 
-4. Verify installation
-Check Docker:
-sudo docker run hello-world
+1. sudo usermod -aG docker $USER
 
-6.
-docker compose version
+#Disconnect your SSH session
+2. exit
 
+#Reestablish SSH session with the below command
+3. ssh yourusername@YOUR_SERVER_IP
 
-Expected result
-You should see a Docker Compose version number.
-5. Make Docker easier to use
-By default, Docker commands require sudo.
-
-We can allow your account to execute Docker commands without typing it every time:
-sudo usermod -aG docker $USER
-
-
-Then disconnect your SSH session:
-exit
-
-
-Reconnect from PowerShell:
-ssh yourusername@YOUR_SERVER_IP
-
-
-Test:
+#Test adjust usermod settings
 docker ps
-7.
