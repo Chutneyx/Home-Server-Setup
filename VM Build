@@ -2,9 +2,12 @@ My first step to create my server was to set my hardware aside, because I do not
 I instead opted to build the server virtually first. This gives me a test environment to verify my configuration is operating
 as intended before moving to "production" where it will be on my network actively.
 
- - To follow my steps you can download the most current Ubuntu version from there official website here: https://ubuntu.com/download/
+To follow my steps you can download the most current Ubuntu version from there official website here: https://ubuntu.com/download/
 ** Ubuntu has a pro version which is free for up to 5 devices for personal users. If this is one of your only devices feel free to use this **
 
- - After completing the download I added the ubuntu disk image file to my virtual machine list in vmware. 
+After completing the download I added the ubuntu disk image file to my virtual machine list in vmware. 
 During configuration I went with a mostly default config but did add OpenSSH without configuring any SSH keys during initial config.
 I also did not use any of the plugins that were initially offered by ubuntu. However it is possible I may need them in the future.
+
+After configuration and setup is complete I run "sudo apt update && sudo apt upgrade -y" to ensure all applications are up to date and "sudo apt install curl wget git nano htop net-tools -y"
+to gather the necessary net tools to conduct further connection testing. Using ifconfig I was able to identify my IP and then ping it from my local machine with no packet loss. 
