@@ -46,5 +46,26 @@ Check Docker:
 sudo docker run hello-world
 
 6.
+docker compose version
 
+
+Expected result
+You should see a Docker Compose version number.
+5. Make Docker easier to use
+By default, Docker commands require sudo.
+
+We can allow your account to execute Docker commands without typing it every time:
+sudo usermod -aG docker $USER
+
+
+Then disconnect your SSH session:
+exit
+
+
+Reconnect from PowerShell:
+ssh yourusername@YOUR_SERVER_IP
+
+
+Test:
+docker ps
 7.
